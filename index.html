@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI — Beyond Intelligence</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#080812;color:#f5f3ff;
+  min-height:100vh;
+}
+nav{
+  height:75px;padding:0 8%;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #25243b;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+.logo span{color:#9c7bff}
+.navlinks{display:flex;gap:28px;color:#aaa}
+.navlinks a{color:inherit;text-decoration:none}
+.hero{
+  max-width:1050px;margin:auto;
+  padding:105px 25px 75px;text-align:center;
+}
+.tag{
+  display:inline-block;padding:10px 17px;
+  border:1px solid #5d438e;border-radius:30px;
+  color:#c7aaff;background:#171126;
+  font-size:13px;margin-bottom:28px;
+}
+h1{
+  font-size:clamp(43px,8vw,82px);
+  line-height:1.08;letter-spacing:-3px;
+}
+.gradient{
+  background:linear-gradient(90deg,#a78bfa,#54d6ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero p{
+  color:#a5a1b8;max-width:570px;
+  margin:24px auto;line-height:1.8;font-size:17px;
+}
+.btn{
+  border:0;border-radius:12px;
+  padding:15px 24px;font-weight:bold;
+  font-size:15px;cursor:pointer;
+  background:linear-gradient(110deg,#8054ee,#4c9aff);
+  color:white;box-shadow:0 8px 30px #6545bb44;
+}
+.btn:hover{transform:translateY(-2px)}
+.panel{
+  max-width:780px;margin:25px auto;
+  padding:25px;text-align:left;
+  background:#121221;border:1px solid #292742;
+  border-radius:20px;
+  box-shadow:0 20px 70px #6040a522;
+}
+.panel-head{display:flex;justify-content:space-between;
+  color:#c7c3dc;margin-bottom:24px}
+.status{color:#7ce5a7;font-size:13px}
+.chat{
+  background:#1b1a2d;border-radius:12px;
+  padding:18px;color:#c7c3dc;line-height:1.6;
+}
+.chat b{color:#c2a7ff}
+.inputrow{display:flex;gap:10px;margin-top:15px}
+input{
+  min-width:0;flex:1;padding:15px;
+  border:1px solid #34314c;border-radius:10px;
+  background:#0c0c18;color:white;font-size:15px;
+}
+.features{
+  max-width:1050px;margin:40px auto 80px;
+  padding:0 25px;
+}
+.features h2{text-align:center;font-size:32px;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+  background:#121221;border:1px solid #292742;
+  border-radius:16px;padding:25px;
+}
+.card .emoji{font-size:30px}
+.card h3{margin:16px 0 10px}
+.card p{color:#9995ad;line-height:1.6;font-size:14px}
+footer{
+  text-align:center;padding:30px;
+  border-top:1px solid #25243b;
+  color:#77738d;font-size:13px;
+}
+@media(max-width:650px){
+  .navlinks{gap:12px;font-size:12px}
+  .cards{grid-template-columns:1fr}
+  .hero{padding-top:75px}
+  h1{letter-spacing:-2px}
+  .inputrow{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">NEXUS<span>AI.</span></div>
+  <div class="navlinks">
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="tag">✦ THE FUTURE STARTS HERE</div>
+  <h1>Think Beyond.<br><span class="gradient">Create Without Limits.</span></h1>
+  <p>
+    Welcome to NEXUS AI — a next-generation digital
+    workspace designed to bring your ideas, creativity
+    and productivity together.
+  </p>
+  <button class="btn" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})">
+    Explore NEXUS ↗
+  </button>
+
+  <div class="panel" id="demo">
+    <div class="panel-head">
+      <b>✦ NEXUS AI Assistant</b>
+      <span class="status">● ONLINE DEMO</span>
+    </div>
+    <div class="chat" id="answer">
+      <b>NEXUS:</b> Hello! Welcome to your new digital universe.
+      What would you like to explore today?
+    </div>
+    <div class="inputrow">
+      <input id="question" placeholder="Ask something...">
+      <button class="btn" onclick="ask()">Send ↗</button>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <h2>Explore the <span class="gradient">Possibilities</span></h2>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🤖</div>
+      <h3>AI Experience</h3>
+      <p>A clean interface designed for intelligent digital conversations.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">⚡</div>
+      <h3>Productivity</h3>
+      <p>Bring your workflow and creative ideas into one workspace.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌌</div>
+      <h3>Modern Design</h3>
+      <p>Experience a beautiful, responsive futuristic interface.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2027 NEXUS AI · Built with curiosity and creativity.
+</footer>
+
+<script>
+function ask(){
+  const input=document.getElementById('question');
+  const answer=document.getElementById('answer');
+  const q=input.value.trim();
+  if(!q)return;
+  answer.innerHTML='<b>You:</b> '+q.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))+
+  '<br><br><b>NEXUS:</b> This is our first interactive demo! Real AI integration is coming soon. 🚀';
+  input.value='';
+}
+document.getElementById('question').addEventListener('keydown',e=>{
+  if(e.key==='Enter')ask();
+});
+</script>
+</body>
+</html>
+
+HTML
